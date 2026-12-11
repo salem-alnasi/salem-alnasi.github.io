@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salem Al Nasi</title>
+<meta name="claude:search" content="Personal academic homepage for an embodied AI researcher. One scrolling page with a drawn robot arm across the top, a short bio, profile links, news, publications with small drawn previews, and a timeline of experience and education. Clean white layout with an orange accent, in the style of researcher homepages built on GitHub Pages.">
+<meta name="description" content="Salem Al Nasi, embodied AI researcher at TII and PhD student at the University of Amsterdam.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='22' cy='11' r='4' fill='%23ff4f00'/%3E%3Cpath d='M7 25 L13 15 L22 11' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, confident; a researcher's page, not a portfolio pitch
+   IDEA: a robot workbench seen side-on, like a figure from a methods section
+   PICTURE: full-width line drawing of an arm reaching for a marked point on a table
+   COLOUR and TYPE: white ground, near-black ink, one orange pointer colour; Geist throughout
+   LAYOUT: picture band, then name, bio and profile links, then news, papers, timeline */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbfa,#121315);--ink:light-dark(#141414,#ececea);--mut:light-dark(#5d5f63,#9b9da2);
+--line:light-dark(#e3e3df,#2a2c30);--soft:light-dark(#f1f1ee,#1a1c1f);--acc:light-dark(#e04800,#ff6a26);
+--arm:light-dark(#2b2d31,#d6d7da)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .2s}
+a:hover{text-decoration-color:var(--acc)}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:15px}
+nav .mark{font-weight:600;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mut)}nav ul a:hover{color:var(--ink)}
+.hero{border-block:1px solid var(--line);background:var(--soft)}
+.hero svg{display:block;width:100%;height:auto;max-height:340px}
+.intro{padding:clamp(32px,5vw,56px) 0 8px}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.role{font-size:19px;color:var(--mut);margin:0 0 26px}
+.bio p{margin:0 0 14px;max-width:62ch}
+.bio p:first-child{font-size:19px;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;background:var(--bg)}
+.links a:hover{border-color:var(--acc)}
+.links a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{padding:clamp(36px,5vw,60px) 0 0}
+h2{font-size:24px;line-height:1.2;margin:0 0 20px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;gap:14px}
+h2::after{content:"";flex:1;border-bottom:1px solid var(--line);transform:translateY(-6px)}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:108px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--mut);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.yr{font-size:15px;color:var(--mut);margin:26px 0 6px;font-weight:500}.yr:first-of-type{margin-top:0}
+.pub{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.thumb{aspect-ratio:16/10;border-radius:10px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block}
+.pub h3{font-size:17.5px;line-height:1.35;margin:0 0 6px;font-weight:600}
+.pub h3 a{text-decoration:none}.pub h3 a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.au{font-size:15px;color:var(--mut);margin:0}.au b{color:var(--ink);font-weight:600}
+.venue{margin:6px 0 0;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:6px;background:var(--ink);color:var(--bg)}
+.tag.o{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.res{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:500}
+.res a{text-decoration:none;color:var(--acc)}.res a:hover{text-decoration:underline}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,5vw,56px)}
+.tl h3{font-size:15px;color:var(--mut);font-weight:500;margin:0 0 4px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.logo{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft);border:1px solid var(--line);letter-spacing:.02em}
+.item b{display:block;font-weight:600}.item span{display:block;color:var(--mut);font-size:15px}
+.item .when{font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+.arm{transform-origin:285px 250px;animation:reach 7s ease-in-out infinite alternate}
+@keyframes reach{from{transform:rotate(0deg)}to{transform:rotate(-2.2deg)}}
+@media(prefers-reduced-motion:reduce){.arm{animation:none}html{scroll-behavior:auto}}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr)}.tl>div+div{margin-top:28px}}
+@media(max-width:600px){nav ul{display:none}.pub{grid-template-columns:minmax(0,1fr);gap:12px}.thumb{max-width:320px}.news li{grid-template-columns:minmax(0,1fr);gap:0}.bio p:first-child{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="mark" href="#top">Salem Al Nasi</a>
+<ul><li><a href="#news">News</a></li><li><a href="#publications">Publications</a></li><li><a href="#cv">Experience</a></li></ul></nav>
+</div>
+
+<div class="hero" id="top" aria-hidden="true">
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img">
+<defs>
+<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke-width="1" style="stroke:var(--line)"/></pattern>
+<linearGradient id="tb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--line)"/><stop offset="1" style="stop-color:var(--soft)"/></linearGradient>
+</defs>
+<rect width="1200" height="300" fill="url(#g)" opacity=".7"/>
+<rect x="0" y="250" width="1200" height="50" fill="url(#tb)"/>
+<line x1="0" y1="250" x2="1200" y2="250" stroke-width="1.5" style="stroke:var(--mut)"/>
+<!-- objects on the table -->
+<g stroke-width="2" style="fill:var(--bg);stroke:var(--arm)">
+<rect x="700" y="212" width="38" height="38" rx="3"/>
+<path d="M700 212 l12 -10 h38 l-12 10z"/><path d="M738 250 v-38 l12 -10 v38z"/>
+<rect x="820" y="196" width="26" height="54" rx="12"/>
+<path d="M905 250 q0 -30 32 -30 q32 0 32 30z"/>
+<rect x="1030" y="226" width="70" height="24" rx="4"/>
+</g>
+<!-- planned path to the target -->
+<path d="M482 116 C 560 110, 640 150, 719 196" fill="none" stroke-width="2" stroke-dasharray="5 7" style="stroke:var(--acc)"/>
+<g stroke-width="2" fill="none" style="stroke:var(--acc)"><circle cx="719" cy="198" r="9"/><path d="M719 180v8M719 208v8M701 198h8M729 198h8"/></g>
+<circle cx="719" cy="198" r="3" style="fill:var(--acc)"/>
+<!-- arm -->
+<g class="arm" stroke-linecap="round" stroke-linejoin="round">
+<rect x="236" y="232" width="98" height="18" rx="4" style="fill:var(--arm)"/>
+<rect x="258" y="212" width="54" height="24" rx="6" stroke-width="3" style="fill:var(--bg);stroke:var(--arm)"/>
+<path d="M285 220 L355 110" stroke-width="22" style="stroke:var(--arm)"/>
+<path d="M285 220 L355 110" stroke-width="10" style="stroke:var(--bg)"/>
+<path d="M355 110 L462 118" stroke-width="18" style="stroke:var(--arm)"/>
+<path d="M355 110 L462 118" stroke-width="7" style="stroke:var(--bg)"/>
+<circle cx="285" cy="220" r="13" stroke-width="4" style="fill:var(--bg);stroke:var(--arm)"/>
+<circle cx="355" cy="110" r="14" stroke-width="4" style="fill:var(--bg);stroke:var(--arm)"/>
+<circle cx="355" cy="110" r="4" style="fill:var(--acc)"/>
+<circle cx="462" cy="118" r="10" stroke-width="4" style="fill:var(--bg);stroke:var(--arm)"/>
+<path d="M470 110 l16 -8 M470 126 l16 8" stroke-width="5" style="stroke:var(--arm)"/>
+</g>
+<!-- camera -->
+<g stroke-width="2" style="stroke:var(--arm);fill:var(--bg)"><path d="M590 30 v28"/><rect x="572" y="56" width="36" height="20" rx="4"/><circle cx="590" cy="66" r="5"/></g>
+<path d="M590 76 L 680 212 M590 76 L 760 212" stroke-width="1" stroke-dasharray="2 5" opacity=".7" style="stroke:var(--mut)"/>
+</svg>
+</div>
+
+<main class="wrap">
+<div class="intro">
+<div class="bio">
+<h1>Salem Al Nasi</h1>
+<p class="role">Embodied AI researcher at TII · PhD student at the University of Amsterdam</p>
+<p>I build AI that lets robots see, reason and act in the real world.</p>
+<p>At the <a href="https://www.tii.ae/">Technology Innovation Institute (TII)</a> in Abu Dhabi I work on embodied AI. My PhD at the <a href="https://www.uva.nl/">University of Amsterdam</a>, with Efstratios Gavves, is on robot learning for manipulation: vision-language-action models, world models, and policies that keep working outside the lab.</p>
+<p>Before that I did an MSc in Machine Learning at <a href="https://mbzuai.ac.ae/">MBZUAI</a>, working on medical image analysis with Mohammad Yaqub, and a BSc in Mechanical Engineering at Iowa State University.</p>
+<div class="links">
+<a class="pri" href="https://www.linkedin.com/in/salemalnasi">LinkedIn</a>
+<a href="https://github.com/salem-alnasi">GitHub</a>
+<a href="https://scholar.google.com/citations?user=wc8XqrUAAAAJ">Google Scholar</a>
+</div>
+</div>
+</div>
+
+<section id="news"><h2>News</h2>
+<ul class="news">
+<li><time datetime="2026-10">Oct 2026</time><span>Started my PhD at the University of Amsterdam.</span></li>
+<li><time datetime="2026-09">Sep 2026</time><span>Spoke on the panel “From Knowledge to Algorithms: How AI is Shaping Culture in the UAE” at the Abu Dhabi International Book Fair.</span></li>
+<li><time datetime="2024-10">Oct 2024</time><span>Our team won the MICCAI 2024 Intrapartum Ultrasound Grand Challenge.</span></li>
+</ul></section>
+
+<section id="publications"><h2>Publications</h2>
+<p class="yr">2026</p>
+<article class="pub">
+<div class="thumb"><svg viewBox="0 0 200 125" aria-hidden="true"><path d="M100 14 L 30 112 A 86 86 0 0 0 170 112 Z" style="fill:var(--bg);stroke:var(--line)"/><path d="M60 92 Q100 70 142 96" fill="none" stroke-width="2" style="stroke:var(--mut)"/><circle cx="84" cy="62" r="15" fill="none" stroke-width="2" style="stroke:var(--mut)"/><path d="M60 92 L 84 62" stroke-width="2.5" style="stroke:var(--acc)"/><circle cx="60" cy="92" r="3.5" style="fill:var(--acc)"/><circle cx="84" cy="62" r="3.5" style="fill:var(--acc)"/><g style="fill:var(--ink)"><rect x="150" y="30" width="8" height="30" rx="2" opacity=".25"/><rect x="161" y="22" width="8" height="38" rx="2" opacity=".45"/><rect x="172" y="14" width="8" height="46" rx="2"/></g></svg></div>
+<div><h3><a href="https://doi.org/10.1016/j.media.2026.104043">Beyond Benchmarks of IUGC: Rethinking Requirements of Deep Learning Methods for Intrapartum Ultrasound Biometry from Fetal Ultrasound Videos</a></h3>
+<p class="au">Jieyun Bai, Zihao Zhou, Yitong Tang, …, <b>Salem Al Nasi</b>, Arsen Abzhanov, Numan Saeed, Mohammad Yaqub, …, Shuo Li</p>
+<p class="venue"><span class="tag">MedIA</span><i>Medical Image Analysis</i>, vol. 111, 2026</p>
+<div class="res"><a href="https://doi.org/10.1016/j.media.2026.104043">Paper</a><a href="https://arxiv.org/abs/2602.12922">arXiv</a></div></div>
+</article>
+<article class="pub">
+<div class="thumb"><svg viewBox="0 0 200 125" aria-hidden="true"><path d="M100 14 L 30 112 A 86 86 0 0 0 170 112 Z" style="fill:var(--bg);stroke:var(--line)"/><ellipse cx="96" cy="60" rx="20" ry="17" fill="none" stroke-width="2" style="stroke:var(--mut)"/><path d="M52 98 Q100 78 148 100" fill="none" stroke-width="2" style="stroke:var(--mut)"/><path d="M76 60 H116" stroke-width="2.5" style="stroke:var(--acc)"/><path d="M96 77 L 96 88" stroke-width="2.5" stroke-dasharray="3 3" style="stroke:var(--acc)"/><path d="M60 95 L 96 77" stroke-width="2" style="stroke:var(--ink)"/><circle cx="76" cy="60" r="3" style="fill:var(--acc)"/><circle cx="116" cy="60" r="3" style="fill:var(--acc)"/></svg></div>
+<div><h3><a href="https://doi.org/10.1007/978-3-031-96318-6_7">Multi-task Weakly Supervised Intrapartum Ultrasound Measurements</a></h3>
+<p class="au"><b>Salem Al Nasi</b>, Arsen Abzhanov, Numan Saeed, Mohammad Yaqub</p>
+<p class="venue"><span class="tag">LNCS</span><i>Lecture Notes in Computer Science</i>, vol. 15689, pp. 75–88, 2026</p>
+<div class="res"><a href="https://doi.org/10.1007/978-3-031-96318-6_7">Paper</a></div></div>
+</article>
+<p class="yr">2025</p>
+<article class="pub">
+<div class="thumb"><svg viewBox="0 0 200 125" aria-hidden="true"><g style="fill:var(--bg);stroke:var(--line)"><path d="M118 22 L 68 96 A 64 64 0 0 0 168 96 Z" opacity=".6"/><path d="M108 18 L 56 98 A 66 66 0 0 0 160 98 Z" opacity=".8"/></g><path d="M98 14 L 44 100 A 68 68 0 0 0 152 100 Z" style="fill:var(--bg);stroke:var(--mut)"/><path d="M62 90 Q98 72 134 92" fill="none" stroke-width="2" style="stroke:var(--mut)"/><path d="M20 116 H180" stroke-width="2" style="stroke:var(--line)"/><path d="M20 116 H120" stroke-width="2.5" style="stroke:var(--acc)"/><circle cx="120" cy="116" r="4" style="fill:var(--acc)"/></svg></div>
+<div><h3>Intrapartum Ultrasound Video Analysis for Enhanced Labor Decision Making</h3>
+<p class="au"><b>Salem Al Nasi</b></p>
+<p class="venue"><span class="tag o">MSc thesis</span>Mohamed bin Zayed University of Artificial Intelligence, 2025</p></div>
+</article>
+</section>
+
+<section id="cv"><h2>Experience and education</h2>
+<div class="tl">
+<div><h3>Experience</h3>
+<div class="item"><div class="logo">TII</div><div><b>Researcher, Embodied AI</b><span>Technology Innovation Institute, Abu Dhabi</span><span class="when">2026 – present</span></div></div>
+<div class="item"><div class="logo">TII</div><div><b>Senior Associate Researcher</b><span>Technology Innovation Institute, Abu Dhabi</span><span class="when">2025 – 2026</span></div></div>
+<div class="item"><div class="logo">MB</div><div><b>Teaching Assistant, Machine Learning</b><span>MBZUAI, Abu Dhabi</span><span class="when">2024 – 2025</span></div></div>
+<div class="item"><div class="logo">EA</div><div><b>Machine Learning Intern</b><span>Etihad Airways, Abu Dhabi</span><span class="when">2024</span></div></div>
+</div>
+<div><h3>Education</h3>
+<div class="item"><div class="logo">UvA</div><div><b>PhD, robot learning for manipulation</b><span>University of Amsterdam</span><span class="when">2026 – present</span></div></div>
+<div class="item"><div class="logo">MB</div><div><b>MSc, Machine Learning</b><span>MBZUAI</span><span class="when">2025</span></div></div>
+<div class="item"><div class="logo">ISU</div><div><b>BSc, Mechanical Engineering, summa cum laude</b><span>Iowa State University</span><span class="when">2020</span></div></div>
+</div>
+</div>
+<div class="item" style="margin-top:18px;border-top:1px solid var(--line)"><div class="logo" style="color:var(--acc)">★</div><div><b>Winner, MICCAI Intrapartum Ultrasound Grand Challenge (IUGC)</b><span class="when">2024</span></div></div>
+</section>
+
+<footer><span>© 2026 Salem Al Nasi</span><span>Last updated December 2026</span></footer>
+</main>
+</body>
+</html>
